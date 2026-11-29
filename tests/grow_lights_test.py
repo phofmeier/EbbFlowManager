@@ -1,6 +1,17 @@
+from unittest.mock import patch
+
 import pytest
 
 HABIBI_ID = "bloomstar-fluxshield-habibi-150"
+
+
+@pytest.fixture(autouse=True)
+def mock_get_location_by_ip():
+    with patch(
+        "ebb_flow_manager_api.light_schedule_planning.get_location_by_ip",
+        return_value=None,
+    ):
+        yield
 
 
 @pytest.mark.parametrize("saved_distance", [None, 30])

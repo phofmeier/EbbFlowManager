@@ -3,6 +3,7 @@ services:
     build:
       context: ..
       target: frontend
+    # image: ghcr.io/phofmeier/ebbflowmanager:latest-frontend
     restart: unless-stopped
     depends_on:
       api:
@@ -15,6 +16,7 @@ services:
     build:
       context: ..
       target: api
+    # image: ghcr.io/phofmeier/ebbflowmanager:latest
     restart: unless-stopped
     volumes:
       - ./manager/config/config.yml:/home/app/config.yml:ro

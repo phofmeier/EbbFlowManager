@@ -1,5 +1,11 @@
+import datetime
+import logging
 from typing import Literal
+from zoneinfo import ZoneInfo
 
+import requests
+from astral import LocationInfo
+from astral.sun import sun
 from pydantic import BaseModel, ConfigDict
 
 from ebb_flow_manager_api.grow_lights import (
@@ -118,7 +124,8 @@ def _output_for_ppfd(
 
 def _on_off_schedule(output: float, rise: int, on_minutes: int) -> LightSchedule:
     # Center the full light window, including ramp-down, on controller noon.
-    start = (MINUTES_PER_DAY - on_minutes - rise) // 2
+    solar_noon = _calculate_solar_noon()
+    start = solar_noon - (on_minutes + rise) // 2
     return LightSchedule(
         changes=[
             LightChange(
@@ -131,3 +138,50 @@ def _on_off_schedule(output: float, rise: int, on_minutes: int) -> LightSchedule
             ),
         ]
     )
+
+
+def _calculate_solar_noon() -> int:
+    """Calculate the time of solar noon in minutes since midnight."""
+    loc_data = get_location_by_ip()
+    if loc_data is None:
+        return MINUTES_PER_DAY // 2  # Default to noon if location cannot be determined
+    tz = ZoneInfo(loc_data["timezone"])
+    local_today = datetime.datetime.now(tz).date()
+
+    location = LocationInfo(
+        name=loc_data["city"],
+        region=loc_data["country"],
+        timezone=loc_data["timezone"],
+        latitude=loc_data["latitude"],
+        longitude=loc_data["longitude"],
+    )
+
+    s = sun(location.observer, date=local_today, tzinfo=tz)
+
+    solar_noon_time = s["noon"]
+    solar_noon_minutes = solar_noon_time.hour * 60 + solar_noon_time.minute
+    return int(solar_noon_minutes)
+
+
+def get_location_by_ip() -> dict | None:
+    """Fetches approximate city, coordinates, and IANA timezone via public IP."""
+
+    url = "https://ipwho.is/"
+
+    try:
+        response = requests.get(url, timeout=15)
+        response.raise_for_status()
+        data = response.json()
+        print(f"Fetched location data: {data}")
+
+    except Exception as e:
+        logging.error(f"Error fetching location data: {e}")
+        return None
+
+    return {
+        "city": data.get("city"),
+        "country": data.get("country"),
+        "latitude": data.get("latitude"),
+        "longitude": data.get("longitude"),
+        "timezone": data.get("timezone").get("id"),
+    }
