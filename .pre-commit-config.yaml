@@ -1,3 +1,4 @@
+exclude: ^legacy/panel/
 repos:
   - repo: https://github.com/pre-commit/pre-commit-hooks
     rev: v6.0.0
@@ -41,7 +42,8 @@ repos:
     rev: v2.4.1
     hooks:
       - id: mypy
-        additional_dependencies: [types-PyYAML, types-python-dateutil]
+        additional_dependencies:
+          [types-PyYAML, types-python-dateutil, types-requests]
         # additional_dependencies: [numpy >= 1.22.1, casadi >= 3.5.5, requests >= 2.22.0, types-requests >= 2.28.11.2 ]
   - repo: https://github.com/pre-commit/mirrors-prettier
     rev: "v4.0.0-alpha.8" # Use the sha / tag you want to point at
