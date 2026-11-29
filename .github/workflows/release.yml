@@ -23,7 +23,7 @@ jobs:
       release_date: ${{ steps.changelog_reader.outputs.date }}
       release_status: ${{ steps.changelog_reader.outputs.status }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           fetch-depth: 0
           persist-credentials: false
@@ -111,7 +111,7 @@ jobs:
       VERSION: ${{ needs.create_release.outputs.version }}
       RELEASE_DATE: ${{ needs.create_release.outputs.release_date }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           ref: main
           fetch-depth: 0
