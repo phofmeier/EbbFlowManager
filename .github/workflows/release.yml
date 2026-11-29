@@ -124,7 +124,7 @@ jobs:
           python3 tools/release_changelog.py rollover "$VERSION" "$RELEASE_DATE" \
             "$tagged_path" CHANGELOG.md
       - name: Open or update the changelog pull request
-        uses: peter-evans/create-pull-request@v7
+        uses: peter-evans/create-pull-request@v8
         with:
           base: main
           branch: update/changelog-${{ github.ref_name }}
