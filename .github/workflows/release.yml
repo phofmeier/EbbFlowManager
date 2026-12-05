@@ -53,14 +53,14 @@ jobs:
           version: ${{ steps.changelog.outputs.version }}
           path: ${{ steps.changelog.outputs.path }}
       - name: Build FastAPI image
-        uses: docker/build-push-action@v6
+        uses: docker/build-push-action@v7
         with:
           context: .
           target: api
           load: true
           tags: ${{ env.IMAGE }}:${{ steps.changelog_reader.outputs.version }}
       - name: Build Vue image
-        uses: docker/build-push-action@v6
+        uses: docker/build-push-action@v7
         with:
           context: .
           target: frontend
