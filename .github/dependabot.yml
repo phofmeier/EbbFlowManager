@@ -9,18 +9,26 @@ updates:
     directory: "/"
     schedule:
       interval: "weekly"
+    assignees:
+      - phofmeier
 
   - package-ecosystem: "npm"
     directory: "/frontend"
     schedule:
       interval: "weekly"
+    assignees:
+      - phofmeier
 
   - package-ecosystem: "github-actions"
     directory: "/"
     schedule:
       interval: "weekly"
+    assignees:
+      - phofmeier
 
   - package-ecosystem: "devcontainers"
     directory: "/"
     schedule:
       interval: "weekly"
+    assignees:
+      - phofmeier
